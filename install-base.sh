@@ -118,9 +118,9 @@ sgdisk -Z $DISK
 
 print_info "Creating partitions..."
 parted -s $DISK mklabel gpt
-parted -s $DISK mkpart primary fat32 1MiB 513MiB
+parted -s $DISK mkpart primary fat32 1MiB 1GiB
 parted -s $DISK set 1 esp on
-parted -s $DISK mkpart primary ext4 513MiB 100%
+parted -s $DISK mkpart primary ext4 1GiB 100%
 
 print_step "Partitions created"
 
@@ -140,7 +140,7 @@ print_step "Partitions mounted"
 # 5. Install base system
 echo -e "\n${CYAN}═══ Installing Base System ═══${NC}"
 print_info "This may take a few minutes..."
-pacstrap -K /mnt base linux linux-firmware amd-ucode vim nano networkmanager grub efibootmgr sudo
+pacstrap -K /mnt base linux linux-firmware amd-ucode vim nano networkmanager grub efibootmgr sudo zsh
 print_step "Base system installed"
 
 # 6. Generate fstab

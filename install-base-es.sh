@@ -118,9 +118,9 @@ sgdisk -Z $DISK
 
 print_info "Creando particiones..."
 parted -s $DISK mklabel gpt
-parted -s $DISK mkpart primary fat32 1MiB 513MiB
+parted -s $DISK mkpart primary fat32 1MiB 1GiB
 parted -s $DISK set 1 esp on
-parted -s $DISK mkpart primary ext4 513MiB 100%
+parted -s $DISK mkpart primary ext4 1GiB 100%
 
 print_step "Particiones creadas"
 
@@ -140,7 +140,7 @@ print_step "Particiones montadas"
 # 5. Instalar sistema base
 echo -e "\n${CYAN}═══ Instalando Sistema Base ═══${NC}"
 print_info "Esto puede tardar unos minutos..."
-pacstrap -K /mnt base linux linux-firmware amd-ucode vim nano networkmanager grub efibootmgr sudo
+pacstrap -K /mnt base linux linux-firmware amd-ucode vim nano networkmanager grub efibootmgr sudo zsh
 print_step "Sistema base instalado"
 
 # 6. Generar fstab
@@ -210,7 +210,7 @@ echo "$username:$user_pass" | chpasswd
 echo "%wheel ALL=(ALL:ALL) ALL" >> /etc/sudoers
 
 # Instalar GRUB
-grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=GRUB
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=Archlinux
 grub-mkconfig -o /boot/grub/grub.cfg
 
 # Habilitar red
